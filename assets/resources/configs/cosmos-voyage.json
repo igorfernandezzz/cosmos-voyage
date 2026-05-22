@@ -1,0 +1,84 @@
+{
+  "name": "Cosmos Voyage",
+  "version": "1.2",
+  "rtp_target": 0.954,
+  "rtp_validated": 0.95657,
+  "volatility_label": "Média-Alta",
+  "volatility_cv": 27.94,
+
+  "grid": {
+    "reels": 4,
+    "rows": 3
+  },
+
+  "symbols": ["h1", "h2", "h3", "h4", "l1", "l2", "l3", "l4", "wild", "scatter"],
+  "wild_symbol": "wild",
+  "scatter_symbol": "scatter",
+
+  "paytable": {
+    "h1": { "3": 0.55, "4": 4.20 },
+    "h2": { "3": 0.33, "4": 2.15 },
+    "h3": { "3": 0.23, "4": 1.25 },
+    "h4": { "3": 0.17, "4": 0.95 },
+    "l1": { "3": 0.11, "4": 0.40 },
+    "l2": { "3": 0.08, "4": 0.31 },
+    "l3": { "3": 0.06, "4": 0.23 },
+    "l4": { "3": 0.05, "4": 0.20 }
+  },
+
+  "scatter_pays": {
+    "3": { "pay": 2,  "freespins": 10 },
+    "4": { "pay": 10, "freespins": 15 }
+  },
+
+  "reel_strips": {
+    "base": [
+      ["h1","h2","h2","h3","h3","h4","h4","l1","l1","l1","l1","l1","l2","l2","l2","l2","l2","l3","l3","l3","l3","l3","l3","l4","l4","l4","l4","l4","l4","scatter"],
+      ["h1","h2","h2","h3","h3","h4","h4","l1","l1","l1","l1","l2","l2","l2","l2","l3","l3","l3","l3","l3","l4","l4","l4","l4","l4","l4","scatter","wild","wild","wild"],
+      ["h1","h2","h2","h3","h3","h4","h4","l1","l1","l1","l1","l1","l2","l2","l2","l2","l2","l3","l3","l3","l3","l3","l4","l4","l4","l4","l4","scatter","wild","wild"],
+      ["h1","h2","h3","h3","h4","h4","l1","l1","l1","l1","l2","l2","l2","l2","l3","l3","l3","l3","l3","l4","l4","l4","l4","l4","l4","l4","scatter","wild","wild","wild"]
+    ],
+    "freespins": [
+      ["h1","h1","h1","h2","h2","h2","h3","h3","h3","h3","h4","h4","h4","l1","l1","l1","l2","l2","l2","l3","l3","l3","l3","l4","l4","l4","l4","l4","l4","scatter"],
+      ["h1","h1","h1","h2","h2","h2","h3","h3","h3","h4","h4","h4","l1","l1","l1","l2","l2","l2","l3","l3","l3","l4","l4","l4","l4","l4","wild","wild","wild","wild"],
+      ["h1","h1","h2","h2","h2","h3","h3","h3","h4","h4","h4","l1","l1","l1","l2","l2","l2","l3","l3","l3","l4","l4","l4","l4","l4","wild","wild","wild","wild","scatter"],
+      ["h1","h1","h2","h2","h3","h3","h3","h4","h4","h4","l1","l1","l1","l2","l2","l2","l3","l3","l3","l4","l4","l4","l4","l4","l4","wild","wild","wild","wild","scatter"]
+    ]
+  },
+
+  "cosmic_pull": {
+    "enabled": true,
+    "probability_base": 0.02,
+    "probability_anti_frust": 0.04,
+    "symbol_weights": {
+      "h1": 2, "h2": 5, "h3": 10, "h4": 15,
+      "l1": 15, "l2": 18, "l3": 18, "l4": 17
+    },
+    "position_count_weights": {
+      "2": 65, "3": 25, "4": 8, "5": 2
+    },
+    "anti_frust_dry_spins_trigger": 50
+  },
+
+  "freespins": {
+    "wild_multiplier_enabled": true,
+    "wild_multiplier_weights": {
+      "2":   680, "3":   220, "5":    65, "10":   22,
+      "25":    9, "50":    3, "100":   1
+    },
+    "retrigger_3_scatter": 5,
+    "retrigger_4_scatter": 10,
+    "max_freespins_per_session": 100
+  },
+
+  "bet": {
+    "min": 0.20,
+    "max": 100.00,
+    "default": 1.00,
+    "steps": [0.20, 0.40, 0.60, 1.00, 2.00, 5.00, 10.00, 20.00, 50.00, 100.00]
+  },
+
+  "limits": {
+    "max_win_x_bet": 5000
+  }
+}
