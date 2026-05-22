@@ -24,9 +24,9 @@ export class Reel extends Component {
             const c = child.getComponent(SymbolCell);
             if (c) cells.push(c);
         }
-        cells.sort((a, b) => b.node.position.y - a.node.position.y);
+        cells.sort((a, b) => (b as any).node.position.y - (a as any).node.position.y);
         this.symbolCells = cells;
-        this.gridYs = cells.map(c => c.node.position.y);
+        this.gridYs = cells.map(c => (c as any).node.position.y);
 
         if (this.gridYs.length >= 2) {
             this.cellHeight = Math.abs(this.gridYs[0] - this.gridYs[1]);
@@ -55,7 +55,7 @@ export class Reel extends Component {
 
         for (const cell of this.symbolCells) {
             if (!cell) continue;
-            const node = cell.node;
+            const node = (cell as any).node;
             let newY = node.position.y + dy;
 
             if (newY < this.wrapBottom - this.cellHeight * 0.5) {
@@ -81,7 +81,7 @@ export class Reel extends Component {
      * APÓS o tween de stopSpin terminar (caso contrário a posição é instável).
      */
     getCellAtVisible(visibleRow: number, visibleCount: number): SymbolCell | null {
-        const sorted = [...this.symbolCells].sort((a, b) => b.node.position.y - a.node.position.y);
+        const sorted = [...this.symbolCells].sort((a, b) => (b as any).node.position.y - (a as any).node.position.y);
         const bufferTop = Math.floor((sorted.length - visibleCount) / 2);
         return sorted[bufferTop + visibleRow] || null;
     }
@@ -108,7 +108,7 @@ export class Reel extends Component {
             if (sf) cell.setSymbol(fullColumnSymbols[i], sf);
 
             const targetY = this.gridYs[i];
-            const node = cell.node;
+            const node = (cell as any).node;
             tween(node)
                 .to(1.0, { position: new Vec3(node.position.x, targetY, node.position.z) },
                     { easing: 'quintOut' })
